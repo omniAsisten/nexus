@@ -1,0 +1,117 @@
+[
+  {
+    "text": "Ir a MINVU",
+    "href": "https://www.minvu.gob.cl/",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.minvu.gob.cl/contactenos/formulario-de-contacto",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.facebook.com/MinvuChile",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.instagram.com/minvuchile",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://twitter.com/Minvu",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.youtube.com/user/Minvuchile",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://condominios.minvu.cl/",
+    "classes": "router-link-active router-link-exact-active"
+  },
+  {
+    "text": "",
+    "href": "",
+    "classes": "p-menubar-button"
+  },
+  {
+    "text": "Ley de copropiedad inmobiliaria",
+    "href": "https://www.bcn.cl/leychile/navegar?idNorma=1174663",
+    "classes": "p-menuitem-link"
+  },
+  {
+    "text": "Registro público de administradores de condominios",
+    "href": "https://condominios.minvu.cl/#registro-publico",
+    "classes": "p-menuitem-link"
+  },
+  {
+    "text": "Debe iniciar sesión con su clave única.",
+    "href": "https://condominios.minvu.cl/login",
+    "classes": ""
+  },
+  {
+    "text": "Debe iniciar sesión con su clave única.",
+    "href": "https://condominios.minvu.cl/backend/reclamos",
+    "classes": ""
+  },
+  {
+    "text": "Debe iniciar sesión con su clave única.",
+    "href": "https://condominios.minvu.cl/login",
+    "classes": ""
+  },
+  {
+    "text": "Listado de cursos de capacitación dictados instituciones reconocidas.",
+    "href": "https://condominios.minvu.cl/cursos",
+    "classes": ""
+  },
+  {
+    "text": "Nueva Ley de Copropiedad Inmobiliaria",
+    "href": "https://www.minvu.gob.cl/nueva-ley-de-copropiedad-inmobiliaria",
+    "classes": ""
+  },
+  {
+    "text": "escribirnos acá",
+    "href": "https://www.minvu.gob.cl/contactenos/formulario-de-contacto",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.minvu.gob.cl/contactenos/formulario-de-contacto",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.facebook.com/MinvuChile",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.instagram.com/minvuchile",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://twitter.com/Minvu",
+    "classes": ""
+  },
+  {
+    "text": "",
+    "href": "https://www.youtube.com/user/Minvuchile",
+    "classes": ""
+  },
+  {
+    "text": "600 901 11 11",
+    "href": "tel:6009011111",
+    "classes": ""
+  },
+  {
+    "text": "02 2 901 11 11",
+    "href": "tel:0229011111",
+    "classes": ""
+  }
+]
