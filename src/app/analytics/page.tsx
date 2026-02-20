@@ -1,7 +1,10 @@
-'use client';
-
 import AnalyticsDashboard from '@/components/AnalyticsDashboard';
+import DashboardLayout from '@/components/layout/DashboardLayout';
 
 export default function AnalyticsPage() {
-  return <AnalyticsDashboard />;
+  return (
+    <DashboardLayout>
+      <AnalyticsDashboard />
+    </DashboardLayout>
+  );
 }

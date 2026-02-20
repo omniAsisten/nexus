@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ingforge, getTenantId } from '@/lib/ingforge';
+import { sequenceEngine } from '@/lib/email-sequence/automation-engine';
 
 export async function POST() {
   const tenantId = getTenantId();
@@ -36,16 +37,87 @@ export async function POST() {
 
     if (updateError) throw updateError;
 
-    // 4. Registrar Acción
+    // 4. Auto-enroll en secuencia si es Calificado
+    let enrollmentInfo = null;
+    if (newStatus === 'Calificado') {
+        console.log('[SDR Agent] Lead Calificado. Intentando auto-inscripción en secuencia...');
+        
+        // Buscar secuencia por defecto
+        let defaultSequence = sequenceEngine.getAllSequences().find(s => s.name === 'Secuencia de Bienvenida');
+        
+        // Si no existe, crearla (Fail-safe para demo)
+        if (!defaultSequence) {
+            console.log('[SDR Agent] No existe secuencia de bienvenida. Creando una...');
+            defaultSequence = sequenceEngine.createSequence({
+                name: 'Secuencia de Bienvenida',
+                description: 'Secuencia automática creada por el Agente SDR',
+                stage: 'lead',
+                status: 'active',
+                emails: [
+                    {
+                        id: 'email_1',
+                        templateId: 'temp_welcome',
+                        order: 0,
+                        delayDays: 0,
+                        delayHours: 0,
+                        subject: 'Bienvenido a Nexus - {{company_name}}',
+                        body: 'Hola {{first_name}},\n\nVi que estás interesado en nuestras soluciones para {{company_name}}. Me gustaría agendar una breve llamada.\n\nSaludos,\nNexus AI'
+                    },
+                    {
+                        id: 'email_2',
+                        templateId: 'temp_followup',
+                        order: 1,
+                        delayDays: 2,
+                        delayHours: 0,
+                        subject: '¿Pudiste ver mi correo anterior?',
+                        body: 'Hola {{first_name}},\n\nSolo quería asegurarme de que recibiste mi correo.\n\nSaludos.'
+                    }
+                ],
+                trigger: { type: 'manual' },
+                settings: {
+                    sendTime: 'immediately',
+                    timezone: 'America/Santiago',
+                    maxEmailsPerDay: 50,
+                    skipWeekends: true,
+                    replyDetection: true,
+                    unsubscribeHandling: 'unsubscribe'
+                }
+            });
+        }
+
+        // Inscribir
+        if (defaultSequence) {
+             const enrollment = sequenceEngine.enrollLead(defaultSequence.id, {
+                leadId: leadToProcess.id,
+                leadEmail: leadToProcess.email || `lead_${leadToProcess.id}@example.com`, // Fallback email
+                leadName: leadToProcess.name,
+                company: leadToProcess.company,
+                jobTitle: leadToProcess.title,
+                source: leadToProcess.source,
+                stage: 'lead',
+                customFields: {}
+            });
+            
+            if (enrollment) {
+                console.log(`[SDR Agent] Lead inscrito en secuencia: ${defaultSequence.name}`);
+                enrollmentInfo = { sequence: defaultSequence.name, enrollmentId: enrollment.id };
+            } else {
+                console.warn('[SDR Agent] No se pudo inscribir el lead (¿quizás ya está inscrito?)');
+            }
+        }
+    }
+
+    // 5. Registrar Acción
     await ingforge.database.from('actions').insert({
       action_type: actionType,
       payload: { 
         lead_id: leadToProcess.id, 
         old_status: 'Nuevo',
         new_status: newStatus,
-        reason: 'Automated SDR Analysis'
-      }
-      // tenant_id omitted if not in schema, assuming generic actions table or updated schema
+        reason: 'Automated SDR Analysis',
+        auto_enrollment: enrollmentInfo
+      },
+      tenant_id: tenantId
     });
 
     console.log(`[SDR Agent] Lead ${leadToProcess.name} actualizado a ${newStatus}`);
@@ -56,7 +128,8 @@ export async function POST() {
         id: leadToProcess.id,
         name: leadToProcess.name,
         old_status: 'Nuevo',
-        new_status: newStatus
+        new_status: newStatus,
+        enrollment: enrollmentInfo
       }
     });
 

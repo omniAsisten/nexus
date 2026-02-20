@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Sparkles, Send, Gift, DollarSign, Calendar, User, Zap, Save, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { toast } from "sonner";
 
 interface CampaignStrategyModalProps {
   isOpen: boolean;
@@ -79,13 +80,13 @@ export function CampaignStrategyModal({ isOpen, onClose, leadsCount, onSend, sen
       
       const data = await response.json();
       if (data.success) {
-        alert('¡Plantilla guardada exitosamente en Secuencias!');
+        toast.success('¡Plantilla guardada exitosamente en Secuencias!');
       } else {
-        alert('Error al guardar la plantilla.');
+        toast.error('Error al guardar la plantilla.');
       }
     } catch (error) {
       console.error('Save template failed', error);
-      alert('Error al conectar con el módulo de secuencias.');
+      toast.error('Error al conectar con el módulo de secuencias.');
     } finally {
       setIsSavingTemplate(false);
     }
@@ -141,7 +142,7 @@ export function CampaignStrategyModal({ isOpen, onClose, leadsCount, onSend, sen
                 </div>
 
                 <div className="space-y-3">
-                  <Label>2. Contexto o "Gancho" (Opcional)</Label>
+                  <Label>2. Contexto o &quot;Gancho&quot; (Opcional)</Label>
                   <Input 
                     placeholder="Ej: Ebook de Ley de Copropiedad, Auditoría Gratis..." 
                     value={hook}

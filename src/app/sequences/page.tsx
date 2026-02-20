@@ -1,7 +1,10 @@
-'use client';
-
 import EmailSequences from '@/components/EmailSequences';
+import DashboardLayout from '@/components/layout/DashboardLayout';
 
 export default function SequencesPage() {
-  return <EmailSequences />;
+  return (
+    <DashboardLayout>
+      <EmailSequences />
+    </DashboardLayout>
+  );
 }

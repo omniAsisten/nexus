@@ -1,7 +1,10 @@
-'use client';
-
 import LeadScraper from '@/components/LeadScraper';
+import DashboardLayout from '@/components/layout/DashboardLayout';
 
 export default function ScraperPage() {
-  return <LeadScraper />;
+  return (
+    <DashboardLayout>
+      <LeadScraper />
+    </DashboardLayout>
+  );
 }

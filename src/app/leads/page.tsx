@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { stich_search_leads, Lead } from '@/mcp/stich-tools';
-import { LayoutGrid, Users, Database, Filter, Search, ChevronLeft, MoreHorizontal, Download, RefreshCw } from 'lucide-react';
-import Link from 'next/link';
-import Sidebar from '@/components/Sidebar';
+import { Filter, Search, MoreHorizontal, Download, RefreshCw } from 'lucide-react';
+import DashboardLayout from '@/components/layout/DashboardLayout';
 
 export default function LeadsPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -28,26 +27,17 @@ export default function LeadsPage() {
   );
 
   return (
-    <div className="flex h-screen bg-[#050505] text-white selection:bg-cyan-500/30">
-        {/* Sidebar (Duplicado por ahora, idealmente componente) */}
-        {/* Sidebar */}
-        <Sidebar />
-
+    <DashboardLayout>
         {/* Contenido Principal */}
-        <div className="flex-1 flex flex-col p-6 overflow-hidden">
+        <div className="flex-1 flex flex-col h-full overflow-hidden">
             
             {/* Header */}
             <div className="flex justify-between items-center mb-8">
-                <div className="flex items-center gap-4">
-                    <Link href="/" className="h-8 w-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
-                        <ChevronLeft className="h-4 w-4 text-zinc-400" />
-                    </Link>
-                    <div>
-                        <h1 className="text-2xl font-light tracking-tight text-white flex items-center gap-2">
-                           Inteligencia Cazador <span className="text-zinc-600">/ Leads</span>
-                        </h1>
-                        <p className="text-xs text-zinc-500 mt-1">Gestiona y califica oportunidades capturadas</p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl font-light tracking-tight text-white flex items-center gap-2">
+                        Inteligencia Cazador <span className="text-zinc-600">/ Leads</span>
+                    </h1>
+                    <p className="text-xs text-zinc-500 mt-1">Gestiona y califica oportunidades capturadas</p>
                 </div>
                 
                 <div className="flex gap-3">
@@ -94,7 +84,7 @@ export default function LeadsPage() {
             </div>
 
             {/* Table */}
-            <div className="flex-1 bg-zinc-900/30 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden flex flex-col shadow-2xl relative">
+            <div className="flex-1 bg-zinc-900/30 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden flex flex-col shadow-2xl relative min-h-[500px]">
                 {loading && (
                     <div className="absolute inset-0 bg-black/50 backdrop-blur-sm z-10 flex items-center justify-center">
                         <div className="flex flex-col items-center gap-3">
@@ -166,6 +156,6 @@ export default function LeadsPage() {
                 </div>
             </div>
         </div>
-    </div>
+    </DashboardLayout>
   );
 }

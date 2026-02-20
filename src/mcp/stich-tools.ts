@@ -5,7 +5,7 @@ export interface Lead {
   name: string;
   company: string;
   title: string;
-  source: 'LinkedIn' | 'Email';
+  source: 'LinkedIn' | 'Email' | 'Web' | 'Minvu';
   score: number;
   status: 'Nuevo' | 'Contactado' | 'Calificado';
 }

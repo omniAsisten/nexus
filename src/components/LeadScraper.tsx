@@ -7,11 +7,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import Link from 'next/link';
-import { Search, Download, Loader2, Mail, User, Building, MapPin, Phone, Globe, Star, Link as LinkIcon, Play, AlertCircle, ArrowLeft, Database } from 'lucide-react';
+import { Search, Download, Loader2, Mail, User, Building, MapPin, Phone, Globe, Star, Link as LinkIcon, Play, AlertCircle, Database } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { CampaignStrategyModal } from './CampaignStrategyModal';
 import { ManualLeadUpload } from './ManualLeadUpload';
+import { toast } from "sonner";
 
 interface MapsLead {
   id: string;
@@ -230,13 +230,18 @@ export default function LeadScraper() {
 
       const data = await response.json();
       if (data.success) {
-        alert(`¡${data.count} leads guardados en el CRM exitosamente!`);
+        if (data.count === 1) {
+          toast.success(`¡1 lead guardado en el CRM exitosamente!`);
+        } else {
+          toast.success(`¡${data.count} leads guardados en el CRM exitosamente!`);
+        }
       } else {
-        alert('Error al guardar leads: ' + (data.message || 'Error desconocido'));
+        console.error('API Error:', data);
+        toast.error('Error al guardar leads: ' + (data.message || data.error || 'Error desconocido'));
       }
     } catch (error) {
       console.error('Save to CRM failed', error);
-      alert('Error de conexión con el CRM.');
+      toast.error('Error de conexión con el CRM.');
     } finally {
       setIsSaving(false);
     }
@@ -340,10 +345,6 @@ export default function LeadScraper() {
   return (
     <div className="container mx-auto p-6 max-w-6xl">
       <div className="mb-8">
-        <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-4 transition-colors">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Volver al Inicio
-        </Link>
         <h1 className="text-3xl font-bold mb-2">Buscador y Extractor de Leads</h1>
         <p className="text-muted-foreground">
           Encuentra negocios o extrae datos de registros públicos
