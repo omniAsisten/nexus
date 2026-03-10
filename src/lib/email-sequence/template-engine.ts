@@ -16,6 +16,30 @@ export class EmailTemplateEngine {
   private initializeDefaultTemplates(): void {
     const defaultTemplates: EmailTemplate[] = [
       {
+        id: 'ediflow-nurture-1',
+        name: 'Ediflow - Aportar Valor (Ley de Copropiedad)',
+        subject: 'Guía práctica: Nueva Ley de Copropiedad para administradores como tú',
+        body: `Hola {{first_name}},
+        
+Espero que estés muy bien.
+
+Sé que como administrador estás siempre buscando formas de optimizar la gestión de las comunidades que lideras. Por eso, quería compartir contigo una Guía Rápida que preparamos sobre los puntos clave de la Nueva Ley de Copropiedad Inmobiliaria (Ley 21.442) y cómo afecta directamente los cobros de gastos comunes y la morosidad.
+
+Puedes descargarla gratis aquí: [Enlace a la guía]
+
+En Ediflow, nuestro objetivo es ayudar a administradores como tú a digitalizar y simplificar estas tareas para reducir la carga de trabajo. 
+
+Espero que este recurso te sea de mucha utilidad. ¡Me encantaría saber qué te parece!
+
+Un abrazo,
+{{sender_name}}
+Equipo Ediflow`,
+        stage: 'lead',
+        variables: DEFAULT_TEMPLATE_VARIABLES,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
         id: 'lead-intro-1',
         name: 'Lead - Introductory First Contact',
         subject: 'Quick question about {{company_name}}',
