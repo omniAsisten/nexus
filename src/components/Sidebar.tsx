@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Users, BarChart3, Settings, Database, Search, Mail, Calendar } from 'lucide-react';
+import { LayoutGrid, Users, BarChart3, Settings, Database, Search, Mail, Calendar, Bot } from 'lucide-react';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -37,6 +37,12 @@ export default function Sidebar() {
         <Link href="/leads">
             <button className={`p-3 rounded-xl transition-all shadow-inner ${isActive('/leads') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>
                 <Database className="h-5 w-5" />
+            </button>
+        </Link>
+
+        <Link href="/agents">
+            <button className={`p-3 rounded-xl transition-all shadow-inner ${isActive('/agents') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>
+                <Bot className="h-5 w-5" />
             </button>
         </Link>
         

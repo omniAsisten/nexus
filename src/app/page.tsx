@@ -136,14 +136,14 @@ export default function Dashboard() {
                           <div className="text-xs text-muted-foreground">{lead.title} <span className="text-border mx-1">|</span> {lead.company}</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3">
-                         <span className={`text-[10px] px-2 py-1 rounded-full font-medium border ${
-                          lead.status === 'Calificado' 
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800' 
-                            : lead.status === 'Contactado'
-                              ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800'
-                              : 'bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700'
-                        }`}>
+                       <div className="flex items-center gap-3">
+                          <span className={`text-[10px] px-2 py-1 rounded-full font-medium border ${
+                           lead.status === 'QUALIFIED' 
+                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800' 
+                             : lead.status === 'CONTACTED'
+                               ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800'
+                               : 'bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700'
+                         }`}>
                           {lead.status}
                         </span>
                       </div>

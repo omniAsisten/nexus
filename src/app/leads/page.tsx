@@ -135,9 +135,9 @@ export default function LeadsPage() {
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className={`px-2 py-1 rounded-full text-xs font-medium border ${
-                                            lead.status === 'Calificado' 
+                                            lead.status === 'QUALIFIED' 
                                                 ? 'bg-green-500/10 border-green-500/20 text-green-400' 
-                                                : lead.status === 'Contactado'
+                                                : lead.status === 'CONTACTED'
                                                 ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
                                                 : 'bg-zinc-800 border-zinc-700 text-zinc-400'
                                         }`}>
