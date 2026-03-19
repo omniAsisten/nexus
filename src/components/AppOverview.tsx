@@ -1,26 +1,19 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { 
   Search, 
-  Mail, 
-  BarChart3, 
-  Calendar, 
   Database, 
-  Users, 
   Target,
   Zap,
   ArrowRight,
   CheckCircle,
   TrendingUp,
-  Bot,
-  MessageSquare,
-  ExternalLink,
-  Play
+  Bot
 } from 'lucide-react';
 
 interface Stats {
@@ -30,22 +23,13 @@ interface Stats {
   conversionRate: number;
 }
 
-interface RecentActivity {
-  id: string;
-  type: string;
-  description: string;
-  time: string;
-}
-
 export default function AppOverview() {
-  const [stats, setStats] = useState<Stats>({
+  const [stats] = useState<Stats>({
     leadsFound: 0,
     activeSequences: 0,
     meetingsScheduled: 0,
     conversionRate: 0,
   });
-
-  const [activities, setActivities] = useState<RecentActivity[]>([]);
 
   const features = [
     {
@@ -54,30 +38,6 @@ export default function AppOverview() {
       icon: Search,
       href: '/scraper',
       color: 'from-blue-500 to-cyan-500',
-      status: 'ready',
-    },
-    {
-      title: 'Email Sequences',
-      description: 'Automatiza tu embudo de ventas',
-      icon: Mail,
-      href: '/sequences',
-      color: 'from-purple-500 to-pink-500',
-      status: 'ready',
-    },
-    {
-      title: 'Analytics',
-      description: 'Dashboard ejecutivo con KPIs',
-      icon: BarChart3,
-      href: '/analytics',
-      color: 'from-green-500 to-emerald-500',
-      status: 'ready',
-    },
-    {
-      title: 'Calendar',
-      description: 'Agenda reuniones automáticamente',
-      icon: Calendar,
-      href: '/calendar',
-      color: 'from-orange-500 to-yellow-500',
       status: 'ready',
     },
   ];
@@ -140,25 +100,11 @@ export default function AppOverview() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-zinc-400 text-sm">Secuencias Activas</p>
-                  <div className="text-3xl font-bold mt-1">{stats.activeSequences}</div>
+                  <p className="text-zinc-400 text-sm">Conversión</p>
+                  <div className="text-3xl font-bold mt-1">{stats.conversionRate}%</div>
                 </div>
-                <div className="p-3 bg-purple-500/20 rounded-xl">
-                  <Mail className="h-6 w-6 text-purple-400" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-zinc-900/40 border-white/5">
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-zinc-400 text-sm">Reuniones</p>
-                  <div className="text-3xl font-bold mt-1">{stats.meetingsScheduled}</div>
-                </div>
-                <div className="p-3 bg-orange-500/20 rounded-xl">
-                  <Calendar className="h-6 w-6 text-orange-400" />
+                <div className="p-3 bg-green-500/20 rounded-xl">
+                  <Target className="h-6 w-6 text-green-400" />
                 </div>
               </div>
             </CardContent>
@@ -251,33 +197,6 @@ export default function AppOverview() {
                     <div className="text-sm text-zinc-400">Ve a /scraper y busca trabajos en LinkedIn</div>
                   </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center flex-shrink-0 font-bold">
-                    2
-                  </div>
-                  <div>
-                    <div className="font-medium">Crea Secuencias</div>
-                    <div className="text-sm text-zinc-400">Configura emails automáticos en /sequences</div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center flex-shrink-0 font-bold">
-                    3
-                  </div>
-                  <div>
-                    <div className="font-medium">Agenda Reuniones</div>
-                    <div className="text-sm text-zinc-400">Crea booking pages en /calendar</div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center flex-shrink-0 font-bold">
-                    4
-                  </div>
-                  <div>
-                    <div className="font-medium">Analiza Resultados</div>
-                    <div className="text-sm text-zinc-400">Mira métricas en /analytics</div>
-                  </div>
-                </div>
               </div>
             </CardContent>
           </Card>
@@ -291,24 +210,6 @@ export default function AppOverview() {
               <Button className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500">
                 <Search className="h-4 w-4 mr-2" />
                 Buscar Leads
-              </Button>
-            </Link>
-            <Link href="/sequences">
-              <Button variant="outline" className="border-purple-500/30 text-purple-400 hover:bg-purple-500/10">
-                <Mail className="h-4 w-4 mr-2" />
-                Crear Secuencia
-              </Button>
-            </Link>
-            <Link href="/calendar">
-              <Button variant="outline" className="border-orange-500/30 text-orange-400 hover:bg-orange-500/10">
-                <Calendar className="h-4 w-4 mr-2" />
-                Nueva Reunión
-              </Button>
-            </Link>
-            <Link href="/analytics">
-              <Button variant="outline" className="border-green-500/30 text-green-400 hover:bg-green-500/10">
-                <BarChart3 className="h-4 w-4 mr-2" />
-                Ver Analytics
               </Button>
             </Link>
           </div>

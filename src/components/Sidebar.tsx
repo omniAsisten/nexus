@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, Users, BarChart3, Settings, Database, Search, Mail, Calendar, Bot } from 'lucide-react';
+import { LayoutGrid, Settings, Database, Search, Bot } from 'lucide-react';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -22,18 +22,6 @@ export default function Sidebar() {
             </button>
         </Link>
 
-        <Link href="/sequences">
-            <button className={`p-3 rounded-xl transition-all shadow-inner ${isActive('/sequences') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>
-                <Mail className="h-5 w-5" />
-            </button>
-        </Link>
-
-        <Link href="/calendar">
-            <button className={`p-3 rounded-xl transition-all shadow-inner ${isActive('/calendar') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>
-                <Calendar className="h-5 w-5" />
-            </button>
-        </Link>
-        
         <Link href="/leads">
             <button className={`p-3 rounded-xl transition-all shadow-inner ${isActive('/leads') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>
                 <Database className="h-5 w-5" />
@@ -45,14 +33,8 @@ export default function Sidebar() {
                 <Bot className="h-5 w-5" />
             </button>
         </Link>
-        
-        <Link href="/analytics">
-            <button className={`p-3 rounded-xl transition-all ${isActive('/analytics') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>
-                <BarChart3 className="h-5 w-5" />
-            </button>
-        </Link>
       </nav>
-      
+
       <div className="mt-auto">
         <Link href="/settings">
             <button className={`p-3 rounded-xl transition-all ${isActive('/settings') ? 'bg-white/10 text-cyan-400' : 'text-zinc-500 hover:text-white hover:bg-white/5'}`}>

@@ -52,6 +52,106 @@ CREATE TABLE IF NOT EXISTS nexus.actions (
     tenant_id UUID NOT NULL REFERENCES nexus.tenants(id) ON DELETE CASCADE
 );
 
+-- Tabla de calendarios conectados (Google Calendar, Outlook, etc.)
+CREATE TABLE IF NOT EXISTS nexus.calendars (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    provider VARCHAR(20) NOT NULL CHECK (provider IN ('google', 'outlook', 'calcom', 'calendly')),
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    timezone VARCHAR(50) DEFAULT 'America/Santiago',
+    access_token TEXT,
+    refresh_token TEXT,
+    expires_at TIMESTAMP WITH TIME ZONE,
+    is_primary BOOLEAN DEFAULT false,
+    is_active BOOLEAN DEFAULT true,
+    tenant_id UUID NOT NULL REFERENCES nexus.tenants(id) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Tabla de reuniones/demos
+CREATE TABLE IF NOT EXISTS nexus.meetings (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    booking_page_id UUID,
+    lead_id UUID REFERENCES nexus.leads(id) ON DELETE SET NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    start_time TIMESTAMP WITH TIME ZONE NOT NULL,
+    end_time TIMESTAMP WITH TIME ZONE NOT NULL,
+    timezone VARCHAR(50) DEFAULT 'America/Santiago',
+    host_email VARCHAR(255) NOT NULL,
+    host_name VARCHAR(255),
+    attendee_email VARCHAR(255) NOT NULL,
+    attendee_name VARCHAR(255),
+    attendee_notes TEXT,
+    status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'cancelled', 'completed')),
+    meeting_link VARCHAR(500),
+    calendar_event_id VARCHAR(255),
+    tenant_id UUID NOT NULL REFERENCES nexus.tenants(id) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Tabla de secuencias de email
+CREATE TABLE IF NOT EXISTS nexus.email_sequences (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    steps JSONB NOT NULL DEFAULT '[]',
+    is_active BOOLEAN DEFAULT true,
+    tenant_id UUID NOT NULL REFERENCES nexus.tenants(id) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Tabla de emails enviados (tracking)
+CREATE TABLE IF NOT EXISTS nexus.email_tracking (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    lead_id UUID REFERENCES nexus.leads(id) ON DELETE SET NULL,
+    sequence_id UUID REFERENCES nexus.email_sequences(id) ON DELETE SET NULL,
+    message_id VARCHAR(255),
+    subject VARCHAR(500) NOT NULL,
+    sent_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    delivered_at TIMESTAMP WITH TIME ZONE,
+    opened_at TIMESTAMP WITH TIME ZONE,
+    clicked_at TIMESTAMP WITH TIME ZONE,
+    bounced_at TIMESTAMP WITH TIME ZONE,
+    status VARCHAR(20) DEFAULT 'sent' CHECK (status IN ('sent', 'delivered', 'opened', 'clicked', 'bounced', 'failed')),
+    tenant_id UUID NOT NULL REFERENCES nexus.tenants(id) ON DELETE CASCADE
+);
+
+-- Tabla de usuarios por tenant
+CREATE TABLE IF NOT EXISTS nexus.users (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255),
+    name VARCHAR(255),
+    role VARCHAR(20) DEFAULT 'user' CHECK (role IN ('admin', 'user', 'viewer')),
+    tenant_id UUID NOT NULL REFERENCES nexus.tenants(id) ON DELETE CASCADE,
+    is_active BOOLEAN DEFAULT true,
+    last_login_at TIMESTAMP WITH TIME ZONE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Tabla de sesiones
+CREATE TABLE IF NOT EXISTS nexus.sessions (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID NOT NULL REFERENCES nexus.users(id) ON DELETE CASCADE,
+    token_hash VARCHAR(255) NOT NULL,
+    expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Índices para users y sessions
+CREATE INDEX IF NOT EXISTS idx_users_email ON nexus.users(email);
+CREATE INDEX IF NOT EXISTS idx_users_tenant_id ON nexus.users(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON nexus.sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_token ON nexus.sessions(token_hash);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires ON nexus.sessions(expires_at);
+
 -- Índices para optimización
 CREATE INDEX IF NOT EXISTS idx_agents_tenant_id ON nexus.agents(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_agents_type ON nexus.agents(type);
@@ -61,6 +161,13 @@ CREATE INDEX IF NOT EXISTS idx_leads_status ON nexus.leads(status);
 CREATE INDEX IF NOT EXISTS idx_actions_tenant_id ON nexus.actions(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_actions_agent_id ON nexus.actions(agent_id);
 CREATE INDEX IF NOT EXISTS idx_actions_timestamp ON nexus.actions(timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_calendars_tenant_id ON nexus.calendars(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_calendars_primary ON nexus.calendars(tenant_id, is_primary) WHERE is_primary = true;
+CREATE INDEX IF NOT EXISTS idx_meetings_tenant_id ON nexus.meetings(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_meetings_lead_id ON nexus.meetings(lead_id);
+CREATE INDEX IF NOT EXISTS idx_meetings_start_time ON nexus.meetings(start_time DESC);
+CREATE INDEX IF NOT EXISTS idx_email_tracking_lead_id ON nexus.email_tracking(lead_id);
+CREATE INDEX IF NOT EXISTS idx_email_tracking_status ON nexus.email_tracking(status);
 
 -- Row Level Security (RLS)
 ALTER TABLE nexus.agents ENABLE ROW LEVEL SECURITY;
